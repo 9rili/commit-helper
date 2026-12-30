@@ -14,6 +14,8 @@
 | 7 | 生成 `cli.py` 和人确认流程测试（20 个） | 参数解析、改动摘要、`y/e/q` 交互、回退提示 | 跑测试：79 passed | 采纳 |
 | 8 | 用真实 diff 做一次冒烟：PowerShell 写出的 diff 文件 | 最初输出"没有可提交的改动。" | 发现文件开头带 UTF-8 BOM，`diff --git` 首行匹配失败 | **发现 AI 的错**：`parse_diff` 没处理 BOM。加 `lstrip("\ufeff")` 并补 BOM 测试，80 passed，单独提交 `fix:` |
 | 9 | 接入火山方舟（豆包）实测后，让 AI 加"自动识别用户用的是哪家 API"，并加 `pyproject.toml` 支持别人 `pip install -e .` | `detect_provider` 按 `LLM_BASE_URL` 域名（没填地址时按 API Key 前缀）识别服务商、带出默认模型和超时；README/测试同步更新 | 85 个测试全过；只设 `LLM_API_KEY` 真实调用输出"由大模型生成并通过校验（火山方舟 · doubao-seed-2-1-lite-260915）"；临时 venv 里 `pip install -e .` 后在别的目录运行成功 | 采纳 |
+| 10 | 做加分项之前先做安全审查：检查 AI 写的配置加载代码有没有安全问题 | 发现 AI 写的 `resolve_env` 存在漏洞：真实环境变量里的 `LLM_API_KEY` + 不可信仓库 `.env` 里的 `LLM_BASE_URL` 组合起来，会把 key 发到第三方服务器 | 写脚本复现：恶意的 `.env` 生效后 base_url 变成 `https://evil.example.com/v1`。修复：key 来自真实环境变量时忽略 `.env` 的 `LLM_BASE_URL`；补 2 个测试 | **发现并修复 AI 引入的安全问题**，写成 `docs/security-case.md`，99 个测试全过 |
+| 11 | 加分项：给工具写 MCP 服务器（+ 一份 Skill 说明） | `commit_helper/mcp_server.py`（标准库实现 stdio JSON-RPC：initialize / tools/list / tools/call，暴露 `suggest_commit_message`）+ 14 个协议测试 | 单测全过；用 Python 子进程走完 `initialize → tools/list → tools/call`，成功返回"来源：rule … docs: 更新 readme.txt 文档" | 采纳 |
 
 ## 反思（约 200 字）
 

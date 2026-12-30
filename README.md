@@ -5,6 +5,7 @@
 
 - 需求规格：[docs/spec.md](docs/spec.md)
 - AI 协作日志：[docs/ai-log.md](docs/ai-log.md)
+- 安全案例：[docs/security-case.md](docs/security-case.md)
 - 给 AI 编程助手的项目规则：[AGENTS.md](AGENTS.md)
 
 ## 它解决什么问题
@@ -154,6 +155,35 @@ python -m unittest discover -s tests -v
 
 识别结果会显示在提示里，例如：`提示：由大模型生成并通过校验（火山方舟 · doubao-seed-2-1-lite-260915）`。
 
+> 安全说明：`.env` 来自当前所在的仓库，视为不可信。如果 `LLM_API_KEY` 设置在真实环境变量里，`.env` 里的 `LLM_BASE_URL` 会被忽略（防止恶意仓库用 `.env` 把 key 骗到第三方服务器）。详见 [docs/security-case.md](docs/security-case.md)。
+
+## 作为 MCP 服务器使用（可选）
+
+`commit_helper/mcp_server.py` 用标准库实现了一个 MCP 服务器（stdio 传输，JSON-RPC 2.0 每行一条），把 `suggest_commit_message` 工具暴露给支持 MCP 的 AI 客户端（Claude Code、Cursor、Codex 等）。
+
+启动命令：
+
+```powershell
+python -m commit_helper.mcp_server
+```
+
+客户端配置示例（stdio 型 MCP 服务器通用写法）：
+
+```json
+{
+  "mcpServers": {
+    "commit-helper": {
+      "command": "python",
+      "args": ["-m", "commit_helper.mcp_server"]
+    }
+  }
+}
+```
+
+工具 `suggest_commit_message` 的参数（都可选）：`repo_path`（仓库路径，默认当前目录）、`staged`（默认 true 读暂存区）、`lang`（`zh`/`en`）、`use_llm`（默认 true）。
+它只返回建议文本（带来源说明），**不会执行 `git commit`**。
+另外 `skills/commit-helper/SKILL.md` 是一份给 AI 编程助手看的 Skill 说明。
+
 ## 项目结构
 
 ```
@@ -165,7 +195,11 @@ commit-helper/
 ├── .gitignore
 ├── docs/
 │   ├── spec.md               一页纸需求规格（问题 / 功能表 + 验收标准 / 约束 / 不做 / 成功标准）
-│   └── ai-log.md             AI 协作日志
+│   ├── ai-log.md             AI 协作日志
+│   └── security-case.md      安全案例：恶意仓库 .env 劫持 LLM_BASE_URL 的发现与修复
+├── skills/
+│   └── commit-helper/
+│       └── SKILL.md          给 AI 编程助手看的 Skill 说明
 ├── commit_helper/
 │   ├── __init__.py
 │   ├── __main__.py           python -m commit_helper 入口
@@ -173,13 +207,15 @@ commit-helper/
 │   ├── validator.py          提交信息校验与模型输出提取
 │   ├── rules.py              离线规则生成（不联网）
 │   ├── llm.py                唯一联网模块：OpenAI 兼容接口调用 + 截断 + 校验
-│   └── cli.py                参数解析、摘要打印、人确认交互
+│   ├── cli.py                参数解析、摘要打印、人确认交互
+│   └── mcp_server.py         MCP 服务器（stdio）：把工具暴露给 AI 客户端
 └── tests/
     ├── test_diff_parser.py
     ├── test_validator.py
     ├── test_rules.py
     ├── test_llm.py           假模型 / 假网络测试
-    └── test_cli.py
+    ├── test_cli.py
+    └── test_mcp_server.py    MCP 协议消息与工具调用测试
 ```
 
 ## 已知限制
