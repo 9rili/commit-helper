@@ -54,6 +54,7 @@ def parse_diff(text: str) -> DiffSummary:
     """把 `git diff` 的标准输出解析成 DiffSummary。无法识别的行会被忽略。"""
     if not text or not text.strip():
         return DiffSummary()
+    text = text.lstrip("\ufeff")
 
     files: list[FileChange] = []
     current: FileChange | None = None

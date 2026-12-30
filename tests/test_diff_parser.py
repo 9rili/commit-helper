@@ -113,6 +113,12 @@ class ParseDiffTest(unittest.TestCase):
         self.assertIsInstance(summary, DiffSummary)
         self.assertTrue(summary.is_empty)
 
+    def test_diff_with_bom_is_parsed(self):
+        summary = parse_diff("\ufeff" + SAMPLE_DIFF)
+        self.assertEqual(len(summary.files), 5)
+        self.assertEqual(summary.additions, 4)
+        self.assertEqual(summary.deletions, 3)
+
 
 if __name__ == "__main__":
     unittest.main()
