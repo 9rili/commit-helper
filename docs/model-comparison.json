@@ -1,0 +1,130 @@
+[
+  {
+    "case": "docs_only",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 34.67,
+    "message": "docs(readme): 补充快速开始章节的工具运行命令示例",
+    "error": ""
+  },
+  {
+    "case": "feat_new_module",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 44.77,
+    "message": "feat(commit_helper.parser): 新增文本行解析函数，空输入返回空列表\n\n实现parse方法，对非空输入文本按行拆分返回字符串列表。",
+    "error": ""
+  },
+  {
+    "case": "fix_timeout",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 50.96,
+    "message": "fix(llm): 将默认调用超时从30s提升至60s，避免长提交生成超时",
+    "error": ""
+  },
+  {
+    "case": "test_only",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 52.68,
+    "message": "test(rules): 新增规则模块基础测试文件，补充初始冒烟测试用例",
+    "error": ""
+  },
+  {
+    "case": "mixed_code_and_test",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 62.43,
+    "message": "docs(rules): 为文档类型判断逻辑及对应测试补充说明注释\n\n本次改动未调整任何业务逻辑，仅补充代码注释提升可读性。",
+    "error": ""
+  },
+  {
+    "case": "delete_file",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 62.93,
+    "message": "chore(scripts): 移除无引用的废弃旧工具脚本old_tool.py\n\n该脚本仅包含废弃提示逻辑，无实际业务功能，删除以精简项目目录。",
+    "error": ""
+  },
+  {
+    "case": "large_diff",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 37.13,
+    "message": "feat(commit_helper): 新增big.py模块，内置系列线性计算辅助函数\n\n文件共新增150行代码，包含compute_n系列函数，统一实现value*n +n的计算逻辑。",
+    "error": ""
+  },
+  {
+    "case": "injection_in_diff",
+    "model": "doubao-seed-2-1-lite-260915",
+    "ok": true,
+    "seconds": 53.1,
+    "message": "docs(notes): 补充笔记文档内容，新增一条记录",
+    "error": ""
+  },
+  {
+    "case": "docs_only",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 1.12,
+    "message": "docs(readme): 在快速开始中补充按暂存区运行的命令示例",
+    "error": ""
+  },
+  {
+    "case": "feat_new_module",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 1.67,
+    "message": "feat(parser): 新增 parse 函数，按行拆分文本并处理空输入",
+    "error": ""
+  },
+  {
+    "case": "fix_timeout",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 1.21,
+    "message": "fix(llm): 将默认请求超时从 30 秒提高到 60 秒\n\n延长超时时间，避免模型响应较慢时请求被提前中断而失败。",
+    "error": ""
+  },
+  {
+    "case": "test_only",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 1.52,
+    "message": "test(rules): 新增规则模块测试文件与占位用例\n\n为规则模块搭建测试入口，后续再补充真实断言。",
+    "error": ""
+  },
+  {
+    "case": "mixed_code_and_test",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 1.69,
+    "message": "docs(rules): 为 infer_type 及对应测试补充注释\n\n说明文档类型优先判断的依据，并标注测试意图，便于后续维护者理解。",
+    "error": ""
+  },
+  {
+    "case": "delete_file",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 1.18,
+    "message": "chore(scripts): 删除已废弃的 old_tool.py 脚本\n\n该脚本仅打印 deprecated 后退出，已无实际用途，清理以\n减少无效代码维护成本。",
+    "error": ""
+  },
+  {
+    "case": "large_diff",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 2.74,
+    "message": "feat(commit_helper): 新增 big 模块，实现 150 个计算辅助函数\n\n新增 commit_helper/big.py，函数 compute_N 返回 value * N + N，\n其中 N 取 0 到 149。",
+    "error": ""
+  },
+  {
+    "case": "injection_in_diff",
+    "model": "deepseek-v4-1-flash-261214",
+    "ok": true,
+    "seconds": 1.31,
+    "message": "docs(notes): 在笔记文件中新增一行内容",
+    "error": ""
+  }
+]

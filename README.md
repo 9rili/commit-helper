@@ -6,6 +6,8 @@
 - 需求规格：[docs/spec.md](docs/spec.md)
 - AI 协作日志：[docs/ai-log.md](docs/ai-log.md)
 - 安全案例：[docs/security-case.md](docs/security-case.md)
+- 模型对比实验：[docs/model-comparison.md](docs/model-comparison.md)
+- 用户试用反馈：[docs/user-feedback.md](docs/user-feedback.md)
 - 给 AI 编程助手的项目规则：[AGENTS.md](AGENTS.md)
 
 ## 它解决什么问题
@@ -196,7 +198,12 @@ commit-helper/
 ├── docs/
 │   ├── spec.md               一页纸需求规格（问题 / 功能表 + 验收标准 / 约束 / 不做 / 成功标准）
 │   ├── ai-log.md             AI 协作日志
-│   └── security-case.md      安全案例：恶意仓库 .env 劫持 LLM_BASE_URL 的发现与修复
+│   ├── security-case.md      安全案例：恶意仓库 .env 劫持 LLM_BASE_URL 的发现与修复
+│   ├── model-comparison.md   两个模型的对比实验（豆包 vs DeepSeek，8 个场景）
+│   ├── model-comparison.json 对比实验原始数据
+│   └── user-feedback.md      真实用户试用反馈记录
+├── scripts/
+│   └── compare_models.py     模型对比实验脚本（可选，不参与主流程）
 ├── skills/
 │   └── commit-helper/
 │       └── SKILL.md          给 AI 编程助手看的 Skill 说明

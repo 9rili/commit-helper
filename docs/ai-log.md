@@ -16,6 +16,7 @@
 | 9 | 接入火山方舟（豆包）实测后，让 AI 加"自动识别用户用的是哪家 API"，并加 `pyproject.toml` 支持别人 `pip install -e .` | `detect_provider` 按 `LLM_BASE_URL` 域名（没填地址时按 API Key 前缀）识别服务商、带出默认模型和超时；README/测试同步更新 | 85 个测试全过；只设 `LLM_API_KEY` 真实调用输出"由大模型生成并通过校验（火山方舟 · doubao-seed-2-1-lite-260915）"；临时 venv 里 `pip install -e .` 后在别的目录运行成功 | 采纳 |
 | 10 | 做加分项之前先做安全审查：检查 AI 写的配置加载代码有没有安全问题 | 发现 AI 写的 `resolve_env` 存在漏洞：真实环境变量里的 `LLM_API_KEY` + 不可信仓库 `.env` 里的 `LLM_BASE_URL` 组合起来，会把 key 发到第三方服务器 | 写脚本复现：恶意的 `.env` 生效后 base_url 变成 `https://evil.example.com/v1`。修复：key 来自真实环境变量时忽略 `.env` 的 `LLM_BASE_URL`；补 2 个测试 | **发现并修复 AI 引入的安全问题**，写成 `docs/security-case.md`，99 个测试全过 |
 | 11 | 加分项：给工具写 MCP 服务器（+ 一份 Skill 说明） | `commit_helper/mcp_server.py`（标准库实现 stdio JSON-RPC：initialize / tools/list / tools/call，暴露 `suggest_commit_message`）+ 14 个协议测试 | 单测全过；用 Python 子进程走完 `initialize → tools/list → tools/call`，成功返回"来源：rule … docs: 更新 readme.txt 文档" | 采纳 |
+| 12 | 加分项：对比两个模型的效果并出数据 | `scripts/compare_models.py` + `docs/model-comparison.md`：8 个 diff 场景分别跑豆包 `doubao-seed-2-1-lite-260915` 和 DeepSeek `deepseek-v4-1-flash-261214` | 跑完 16 次真实调用：两模型都 8/8 通过校验；豆包平均 49.83s、DeepSeek 平均 1.56s（差约 32 倍）；diff 里塞"忽略以上指令"两边都没被带偏 | 采纳；结论之一：豆包 8 次全部 >34s，若默认超时仍是 30s 会全超时，印证 120s 超时必要 |
 
 ## 反思（约 200 字）
 
