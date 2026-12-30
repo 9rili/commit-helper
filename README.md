@@ -64,7 +64,7 @@ pip install -e .
 
 ```powershell
 $env:LLM_BASE_URL = "https://api.deepseek.com/v1"
-$env:LLM_API_KEY  = "你的密钥"
+$env:LLM_API_KEY  = "***"
 $env:LLM_MODEL    = "deepseek-chat"
 python -m commit_helper --staged
 ```
@@ -73,7 +73,7 @@ python -m commit_helper --staged
 
 ```powershell
 $env:LLM_BASE_URL = "https://ark.cn-beijing.volces.com/api/v3"
-$env:LLM_API_KEY  = "ark-你的密钥"
+$env:LLM_API_KEY  = "ark-***"
 # 自动用 doubao-seed-2-1-lite-260915，超时默认 120 秒
 ```
 

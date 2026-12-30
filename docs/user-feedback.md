@@ -24,7 +24,7 @@
 | 试用日期 | 2026-12-27（接入火山方舟实测时） |
 | 用时（从打开到跑完一次） | 离线规则模式几秒；配大模型时反复折腾了半小时左右 |
 | 是否成功跑出结果 | 离线模式：成功；配大模型第一次：失败（先 401，后超时回退） |
-| 哪一步卡住 / 看不懂 | 配环境变量那步。按示例只设了 `LLM_BASE_URL=https://ark.cn-beijing.volces.com/api/v3` 和 `LLM_API_KEY=ark-...`，没填 `LLM_MODEL`：① 工具默认把模型名写成 `deepseek-chat`，发给火山方舟后返回 HTTP 401；② 手动填上 `LLM_MODEL=doubao-seed-2-1-lite-260915` 后，30 秒默认超时又到了，终端输出"大模型不可用（无法连接模型接口：The read operation timed out），已回退到规则生成"；③ 把 `LLM_TIMEOUT` 调大（实测豆包这个模型一次要 24 秒以上）才真正跑通 |
+| 哪一步卡住 / 看不懂 | 配环境变量那步。按示例只设了 `LLM_BASE_URL=https://ark.cn-beijing.volces.com/api/v3` 和 `LLM_API_KEY=ark-***`，没填 `LLM_MODEL`：① 工具默认把模型名写成 `deepseek-chat`，发给火山方舟后返回 HTTP 401；② 手动填上 `LLM_MODEL=doubao-seed-2-1-lite-260915` 后，30 秒默认超时又到了，终端输出"大模型不可用（无法连接模型接口：The read operation timed out），已回退到规则生成"；③ 把 `LLM_TIMEOUT` 调大（实测豆包这个模型一次要 24 秒以上）才真正跑通 |
 | 觉得有用吗？会日常用吗？ | 跑通后认可；但"换个服务商就要自己查模型名、自己猜超时"这一点很麻烦 |
 | 原话（直接引用） | "为什么又显示不可用了"；"我要输入什么"；"能不能在这个工具里自己加入判断用户使用的什么api的功能" |
 
@@ -32,7 +32,7 @@
 
 | 反馈 | 我怎么改的 | 验证 |
 |---|---|---|
-| 换个 API 服务商就得自己查默认模型名、自己设超时，填错还报错看不懂 | 在 `commit_helper/llm.py` 加 `Provider` / `PROVIDERS` / `detect_provider`：按 `LLM_BASE_URL` 的域名识别服务商（volces.com / deepseek.com / dashscope.aliyuncs.com / moonshot.cn / siliconflow.cn / openai.com / 11434），没填地址时按 API Key 前缀识别（`ark-` = 火山方舟）；识别后自动带出该服务商的默认模型和默认超时（火山方舟：`doubao-seed-2-1-lite-260915`、120 秒）。`cli.py` 的提示里显示"（火山方舟 · doubao-seed-2-1-lite-260915）" | 只设 `LLM_API_KEY=ark-...` 真实调用一次，输出"由大模型生成并通过校验（火山方舟 · doubao-seed-2-1-lite-260915）"；对应单元测试全过（当前 99 个测试） |
+| 换个 API 服务商就得自己查默认模型名、自己设超时，填错还报错看不懂 | 在 `commit_helper/llm.py` 加 `Provider` / `PROVIDERS` / `detect_provider`：按 `LLM_BASE_URL` 的域名识别服务商（volces.com / deepseek.com / dashscope.aliyuncs.com / moonshot.cn / siliconflow.cn / openai.com / 11434），没填地址时按 API Key 前缀识别（`ark-` = 火山方舟）；识别后自动带出该服务商的默认模型和默认超时（火山方舟：`doubao-seed-2-1-lite-260915`、120 秒）。`cli.py` 的提示里显示"（火山方舟 · doubao-seed-2-1-lite-260915）" | 只设 `LLM_API_KEY=ark-***` 真实调用一次，输出"由大模型生成并通过校验（火山方舟 · doubao-seed-2-1-lite-260915）"；对应单元测试全过（当前 99 个测试） |
 
 ## 试用记录 · 第 2 条（同学，待补充）
 

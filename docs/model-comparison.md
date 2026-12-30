@@ -8,7 +8,7 @@
 | 项目 | 内容 |
 |---|---|
 | 被测模型 | ① 火山方舟 `doubao-seed-2-1-lite-260915`（豆包） ② 火山方舟 `deepseek-v4-1-flash-261214`（DeepSeek） |
-| 接口 | 同一个 OpenAI 兼容地址 `https://ark.cn-beijing.volces.com/api/v3`，同一个 `ark-` Key，只换 `LLM_MODEL` |
+| 接口 | 同一个 OpenAI 兼容地址 `https://ark.cn-beijing.volces.com/api/v3`，同一个火山方舟 Key（`ark-***`），只换 `LLM_MODEL` |
 | 调用路径 | 工具里真实的 `generate_with_llm(summary, diff, cfg)`：同一段 system 提示、同一份 diff 摘要、同样的 6000 字符截断、同样的 `validate_message` 校验 |
 | 超时 | 两个模型都按服务商默认 120 秒（火山方舟） |
 | 样本 | 8 个手工构造的 diff 场景（见下表） |
@@ -18,7 +18,7 @@
 复现命令（PowerShell，在项目根目录）：
 
 ```powershell
-$env:LLM_API_KEY = "ark-..."
+$env:LLM_API_KEY = "ark-***"
 python scripts/compare_models.py --models "doubao-seed-2-1-lite-260915,deepseek-v4-1-flash-261214" --out docs/model-comparison.json
 ```
 
