@@ -92,9 +92,10 @@ def infer_type(files: list[FileChange]) -> str:
         return "ci"
     if all(_is_build(p) for p in paths):
         return "build"
-    if any(_is_source(f.path) and f.status == "added" for f in files):
+    source_files = [f for f in files if _is_source(f.path) and not _is_test(f.path)]
+    if any(f.status == "added" for f in source_files):
         return "feat"
-    if any(_is_source(p) for p in paths):
+    if source_files:
         return "fix"
     return "chore"
 
