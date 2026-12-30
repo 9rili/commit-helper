@@ -1,0 +1,12 @@
+diff --git a/README.md b/README.md
+index 3f1a2b4..9c8d7e1 100644
+--- a/README.md
++++ b/README.md
+@@ -8,6 +8,9 @@
+ ## 快速开始
+ 
+ 运行工具：
+ 
++python -m commit_helper --staged
++
+ 然后按提示确认提交信息。
