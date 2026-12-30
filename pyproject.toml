@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commit-helper"
+version = "0.1.0"
+description = "读取 git diff，生成符合 Conventional Commits 规范的提交信息，由人确认"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+commit-helper = "commit_helper.cli:main"
+
+[tool.setuptools]
+packages = ["commit_helper"]
