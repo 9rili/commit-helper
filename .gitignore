@@ -1,0 +1,19 @@
+# 环境变量与密钥（绝不能提交）
+.env
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 日志与本地数据
+*.log
+*.db
+
+# 编辑器
+.vscode/
+.idea/
