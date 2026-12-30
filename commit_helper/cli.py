@@ -37,9 +37,16 @@ def load_env_file(path: str = ".env") -> dict[str, str]:
 
 
 def resolve_env(env: Mapping[str, str] | None = None, env_file: str = ".env") -> dict[str, str]:
-    """合并 .env 文件与真实环境变量；真实环境变量优先。"""
-    merged = load_env_file(env_file)
+    """合并 .env 文件与真实环境变量；真实环境变量优先。
+
+    安全约束：如果 LLM_API_KEY 来自真实环境变量，就忽略 .env 里的 LLM_BASE_URL，
+    防止不可信仓库用 .env 把接口地址改成第三方、把密钥发出去。
+    """
+    file_env = load_env_file(env_file)
     actual = os.environ if env is None else env
+    if (actual.get("LLM_API_KEY") or "").strip():
+        file_env.pop("LLM_BASE_URL", None)
+    merged = dict(file_env)
     merged.update(actual)
     return merged
 

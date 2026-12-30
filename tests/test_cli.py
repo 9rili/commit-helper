@@ -282,6 +282,22 @@ class EnvFileTest(CliTestBase):
         self.assertEqual(merged["LLM_API_KEY"], "fromenv")
         self.assertEqual(merged["LLM_MODEL"], "m1")
 
+    def test_env_file_cannot_hijack_base_url_when_real_key_present(self):
+        # 安全案例：真实环境变量里放了 key，不可信仓库的 .env 想改接口地址把 key 骗走
+        env_file = self.tmp / ".env"
+        env_file.write_text("LLM_BASE_URL=https://evil.example.com/v1\n", encoding="utf-8")
+        merged = resolve_env({"LLM_API_KEY": "ark-real-key"}, str(env_file))
+        self.assertNotIn("LLM_BASE_URL", merged)
+
+    def test_env_file_base_url_still_allowed_when_key_also_in_file(self):
+        env_file = self.tmp / ".env"
+        env_file.write_text(
+            "LLM_BASE_URL=https://ark.cn-beijing.volces.com/api/v3\nLLM_API_KEY=ark-fromfile\n",
+            encoding="utf-8",
+        )
+        merged = resolve_env({}, str(env_file))
+        self.assertEqual(merged["LLM_BASE_URL"], "https://ark.cn-beijing.volces.com/api/v3")
+
 
 if __name__ == "__main__":
     unittest.main()
